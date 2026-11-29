@@ -19,7 +19,7 @@ a{color:#39FF6A}
 <p id="n" style="font-size:13px;color:#888">Windows may show a SmartScreen warning for new installers. Click <b>More info</b> then <b>Run anyway</b>.</p>
 </div>
 <script>
-var B="https://github.com/NINEFXMUSIC/ninefx-plugins/releases/download/", BM="https://ninefxmusic.github.io/ninefx-plugins/mac/";
+var B="https://github.com/NINEFXMUSIC/ninefx-plugins/releases/download/", BM="https://ninefxmusic.github.io/ninefx-plugins/mac/", BW="https://ninefxmusic.github.io/ninefx-plugins/win/";
 var F={
  "neo-ix":["NEO-IX","neo-ix-v1.0.0/NEO-IX.by.NINEFX.Setup.exe"],
  "comp-ix":["COMP-IX","comp-ix-v2.0.0/COMP-IX.by.NINEFX.Setup.2.0.0.exe"],
@@ -32,11 +32,17 @@ var F={
  "clip-ix-mac":["CLIP-IX","CLIP-IX.by.NINEFX.1.0.1.macOS.dmg",1],
  "limit-ix-mac":["LIMIT-IX","LIMIT-IX.by.NINEFX.2.0.0.macOS.dmg",1],
  "sat-ix-mac":["SAT-IX","SAT-IX.by.NINEFX.1.0.1.macOS.dmg",1],
- "ix-bundle-mac":["IX Bundle","IX.Bundle.by.NINEFX.1.1.0.macOS.dmg",1]
+ "ix-bundle-mac":["IX Bundle","IX.Bundle.by.NINEFX.1.1.0.macOS.dmg",1],
+ "mast-ix":["MAST-IX","MAST-IX_v1.0.0_Setup.exe",2],
+ "pod-ix":["POD-IX","POD-IX_v1.0.0_Setup.exe",2],
+ "vmrg":["VMRG","VMRG_v1.0.0_Setup.exe",2],
+ "mast-ix-mac":["MAST-IX","MAST-IX_v1.0.0_macOS.dmg",1],
+ "pod-ix-mac":["POD-IX","POD-IX_v1.0.0_macOS.dmg",1],
+ "vmrg-mac":["VMRG","VMRG_v1.0.0_macOS.dmg",1]
 };
 var k=(new URLSearchParams(location.search).get("p")||"").toLowerCase(), e=F[k];
-if(e){var u=(e[2]?BM:B)+e[1];
- if(e[2])document.getElementById("n").innerHTML="macOS may say the installer is from an unidentified developer. <b>Right-click</b> it and choose <b>Open</b>, or allow it in System Settings &gt; Privacy &amp; Security.";
+if(e){var u=(e[2]===1?BM:e[2]===2?BW:B)+e[1];
+ if(e[2]===1)document.getElementById("n").innerHTML="macOS may say the installer is from an unidentified developer. <b>Right-click</b> it and choose <b>Open</b>, or allow it in System Settings &gt; Privacy &amp; Security.";
  document.getElementById("t").textContent=e[0]+" by NINEFX";
  document.getElementById("f").innerHTML='Not starting? <a href="'+u+'">Click here</a>';
  setTimeout(function(){location.href=u;},150);
